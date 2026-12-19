@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Context Aware Spell Checker</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 30px auto; max-width: 1100px; color: #222; }
+  h2 { margin-bottom: 4px; }
+  textarea { width: 100%; height: 110px; font-size: 15px; padding: 8px; box-sizing: border-box; }
+  button { padding: 6px 14px; margin: 4px 4px 4px 0; cursor: pointer; }
+  .row { display: flex; gap: 20px; }
+  .col { flex: 1; }
+  .box { border: 1px solid #ccc; padding: 10px; min-height: 60px; font-size: 15px; line-height: 2; background: #fafafa; white-space: pre-wrap; }
+  .w { padding: 1px 3px; border-radius: 3px; cursor: pointer; }
+  .nonword { background: #ffd6d6; border-bottom: 2px solid #d00; }
+  .realword { background: #ffe9c4; border-bottom: 2px solid #e08a00; }
+  .unsure { background: #fff7c0; border-bottom: 2px dashed #b59b00; }
+  .skip { border-bottom: 2px dotted #3a7bd5; }
+  .accepted { background: #d4f5d4; border-bottom: 2px solid #2a2; }
+  .rejected { background: #eee; border-bottom: 2px solid #888; }
+  #panel { border: 1px solid #999; padding: 10px; background: #fff; min-height: 140px; }
+  .cand { display: inline-block; margin: 3px; padding: 3px 8px; border: 1px solid #888; border-radius: 4px; cursor: pointer; }
+  .cand:hover { background: #def; }
+  small { color: #666; }
+  .legend span { margin-right: 12px; }
+</style>
+</head>
+<body>
+<h2>Intelligent Context-Aware Spell Checker</h2>
+<small>NLP Applications - Assignment 1 | Group: Kanakala Vighnesh, Karicharla GNV Swamy Naidu, Kapil Verma, Kashif Zuhair</small>
+<p>
+  <textarea id="inp" placeholder="Type or paste text with multiple sentences..."></textarea>
+  Mode:
+  <select id="mode"><option value="proposed">Proposed (context aware)</option><option value="baseline">Baseline (dictionary + edit distance)</option></select>
+  <label><input type="checkbox" id="ml"> Hindi / Hinglish support</label>
+  <button onclick="check()">Check</button>
+  <button onclick="sample()">Load sample</button>
+</p>
+<div class="legend"><small>
+  <span class="w nonword">non-word</span><span class="w realword">real-word</span>
+  <span class="w unsure">low confidence (kept)</span><span class="w skip">skipped (name/term)</span>
+  <span class="w accepted">accepted</span><span class="w rejected">rejected</span> - click a word to review it
+</small></div>
+
+<div class="row">
+  <div class="col">
+    <h4>Highlighted text</h4>
+    <div id="out" class="box"></div>
+    <button onclick="acceptAll()">Accept all suggestions</button>
+    <button onclick="rejectAll()">Reject all</button>
+    <button onclick="sendFinal()">Save final text (prints in terminal)</button>
+  </div>
+  <div class="col">
+    <h4>Review word</h4>
+    <div id="panel"><small>Click on a highlighted word.</small></div>
+  </div>
+</div>
+<div class="row">
+  <div class="col"><h4>Original text</h4><div id="orig" class="box"></div></div>
+  <div class="col"><h4>Corrected text</h4><div id="corr" class="box"></div></div>
+</div>
+
+<script>
+let text = "", toks = [];   // toks: flagged / explained words returned by backend, each with .choice
+
+function sample() {
+  document.getElementById("inp").value = "Teh studnets were late for there exam. I want to by a new car.\n" +
+    "Sundar Pichai spoke about Kubernetes and TensorFlow. Please send me the fle by evening.";
+}
+
+async function check() {
+  text = document.getElementById("inp").value;
+  const res = await fetch("/check", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text: text, mode: document.getElementById("mode").value, multilingual: document.getElementById("ml").checked }) });
+  const d = await res.json();
+  toks = d.tokens.map(t => ({ ...t, choice: t.suggestion, state: "" }));
+  document.getElementById("panel").innerHTML = "<small>Click on a highlighted word.</small>";
+  render();
+}
+
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+function cls(t) {
+  if (t.state) return t.state;
+  if (!t.flag) return "skip";
+  if (!t.changed) return "unsure";
+  return t.kind === "real-word" ? "realword" : "nonword";
+}
+
+function render() {
+  let html = "", last = 0;
+  toks.forEach((t, i) => {
+    html += esc(text.slice(last, t.start));
+    const shown = t.choice !== t.text ? `<s>${esc(t.text)}</s> ${esc(t.choice)}` : esc(t.text);
+    html += `<span class="w ${cls(t)}" onclick="show(${i})" title="${esc(t.reason)}">${shown}</span>`;
+    last = t.end;
+  });
+  html += esc(text.slice(last));
+  document.getElementById("out").innerHTML = html;
+  document.getElementById("orig").textContent = text;
+  document.getElementById("corr").textContent = finalText();
+}
+
+function finalText() {
+  let s = "", last = 0;
+  toks.forEach(t => { s += text.slice(last, t.start) + t.choice; last = t.end; });
+  return s + text.slice(last);
+}
+
+function show(i) {
+  const t = toks[i];
+  let h = `<b>${esc(t.text)}</b> <small>${t.kind || "not an error"}</small><p>${esc(t.reason)}</p>`;
+  if (t.candidates.length) {
+    h += "<small>Candidates (click to select):</small><br>";
+    t.candidates.forEach(c => {
+      h += `<span class="cand" onclick="pick(${i}, '${c.word.replace(/'/g, "\\'")}')">${esc(c.word)}
+            <small>d=${c.dist}${c.phonetic ? ", sounds alike" : ""}${c.conf ? ", p=" + c.conf : ""}</small></span>`;
+    });
+  }
+  if (t.flag) {
+    h += `<br><button onclick="pick(${i}, toks[${i}].suggestion, 'accepted')">Accept "${esc(t.suggestion)}"</button>
+          <button onclick="pick(${i}, toks[${i}].text, 'rejected')">Reject (keep original)</button>`;
+  }
+  document.getElementById("panel").innerHTML = h;
+}
+
+function pick(i, w, state) {
+  const t = toks[i];
+  t.choice = w;
+  t.state = state || (w === t.text ? "rejected" : "accepted");
+  render(); show(i);
+}
+
+function acceptAll() { toks.forEach(t => { if (t.flag) { t.choice = t.candidates.length ? (t.changed ? t.suggestion : t.candidates[0].word) : t.text; t.state = "accepted"; } }); render(); }
+function rejectAll() { toks.forEach(t => { if (t.flag) { t.choice = t.text; t.state = "rejected"; } }); render(); }
+
+async function sendFinal() {
+  await fetch("/final", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ original: text, final: finalText() }) });
+  alert("Final text printed in the Flask terminal.");
+}
+</script>
+</body>
+</html>

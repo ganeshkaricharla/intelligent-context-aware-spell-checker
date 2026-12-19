@@ -1,0 +1,39 @@
+id,category,input,expected
+1,non-word,I recieved the package yesterday.,I received the package yesterday.
+2,non-word,She is a very beautifull singer.,She is a very beautiful singer.
+3,non-word,We need to acheive our goals this year.,We need to achieve our goals this year.
+4,non-word,The goverment announced a new policy.,The government announced a new policy.
+5,non-word,He forgot to bring his umbrela today.,He forgot to bring his umbrella today.
+6,non-word,Please wirte your name on the form.,Please write your name on the form.
+7,non-word,The resturant was closed on Monday.,The restaurant was closed on Monday.
+8,real-word,I would like to buy a peace of cake.,I would like to buy a piece of cake.
+9,real-word,She is taller then her brother.,She is taller than her brother.
+10,real-word,I want to by a new car.,I want to buy a new car.
+11,real-word,The dog wagged it's tail.,The dog wagged its tail.
+12,real-word,Please except my apology for the delay.,Please accept my apology for the delay.
+13,real-word,He did not no the answer.,He did not know the answer.
+14,real-word,We will meet at the hotel in one our.,We will meet at the hotel in one hour.
+15,multiple,Teh studnets were late for there exam.,The students were late for their exam.
+16,multiple,I beleive the wether will be fine tomorow.,I believe the weather will be fine tomorrow.
+17,multiple,My freind sent me an emial last nite.,My friend sent me an email last night.
+18,multiple,The comittee will discus the budjet on Friday.,The committee will discuss the budget on Friday.
+19,multiple,She definately wants to go their again.,She definitely wants to go there again.
+20,multiple,Its importent to recieve feedback early.,It's important to receive feedback early.
+21,proper-domain,Sundar Pichai spoke about Kubernetes and TensorFlow at the summit.,Sundar Pichai spoke about Kubernetes and TensorFlow at the summit.
+22,proper-domain,We trained a BERT model using PyTorch on the GPU.,We trained a BERT model using PyTorch on the GPU.
+23,proper-domain,Dr. Gavankar explained tokenization and lemmatization in class.,Dr. Gavankar explained tokenization and lemmatization in class.
+24,proper-domain,The patient was given paracetamol for hypertension and fever.,The patient was given paracetamol for hypertension and fever.
+25,proper-domain,Kapil and Kashif visited Visakhapatnam last month.,Kapil and Kashif visited Visakhapatnam last month.
+26,proper-domain,Our chatbot uses embeddings stored in a vectr database.,Our chatbot uses embeddings stored in a vector database.
+27,ambiguous,The cat sat on the mat and ate the fsh.,The cat sat on the mat and ate the fish.
+28,ambiguous,He gave me a lettr this morning.,He gave me a letter this morning.
+29,ambiguous,Please send me the fle by evening.,Please send me the file by evening.
+30,ambiguous,The bnak is closed today.,The bank is closed today.
+31,ambiguous,He was very hapy with the result.,He was very happy with the result.
+32,ambiguous,The thre men walked home.,The three men walked home.
+33,correct,The weather is pleasant today and we are going for a walk.,The weather is pleasant today and we are going for a walk.
+34,correct,She has been working at the hospital for ten years.,She has been working at the hospital for ten years.
+35,correct,Natural language processing helps computers understand text.,Natural language processing helps computers understand text.
+36,correct,I will meet you at the station at five.,I will meet you at the station at five.
+37,correct,"Their house is near the river, so they hear the water at night.","Their house is near the river, so they hear the water at night."
+38,correct,It is too early to say whether the plan will work.,It is too early to say whether the plan will work.

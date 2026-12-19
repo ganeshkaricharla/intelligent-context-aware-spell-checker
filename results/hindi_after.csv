@@ -1,0 +1,26 @@
+id,category,input,expected,output,flagged,exact
+1,hindi,मैं आज घर जा रहा हूँ।,मैं आज घर जा रहा हूँ।,मैं आज घर जा रहा हूँ।,,True
+2,hindi,यह किताब बहुत अच्छी है।,यह किताब बहुत अच्छी है।,यह किताब बहुत अच्छी है।,,True
+3,hindi,मुझे कल ऑफिस जाना है।,मुझे कल ऑफिस जाना है।,मुझे कल ऑफिस जाना है।,,True
+4,hindi,मेरा घर बहूत दूर है।,मेरा घर बहुत दूर है।,मेरा घर बहुत दूर है।,बहूत,True
+5,hindi,हम कल बाजर जाएंगे।,हम कल बाजार जाएंगे।,हम कल बाजार जाएंगे।,बाजर,True
+6,code-mixed,"Kal meeting hai, please time pe aana.","Kal meeting hai, please time pe aana.","Kal meeting hai, please time pe aana.",,True
+7,code-mixed,"Mera laptop slow hai, kya karu?","Mera laptop slow hai, kya karu?","Mera laptop slow hai, kya karu?",,True
+8,code-mixed,Yaar ye movie bahut acchi thi.,Yaar ye movie bahut acchi thi.,Yaar ye movie bahut acchi thi.,,True
+9,code-mixed,"Kal ki meeting cancel ho gayi, plese inform the team.","Kal ki meeting cancel ho gayi, please inform the team.","Kal ki meeting cancel ho gayi, please inform the team.",plese,True
+10,code-mixed,Payment ho gaya hai but recipt nahi mila.,Payment ho gaya hai but receipt nahi mila.,Payment ho gaya hai but receipt nahi mila.,recipt,True
+11,code-mixed,Aaj ki meating cancel hai.,Aaj ki meeting cancel hai.,Aaj ki meeting cancel hai.,meating,True
+12,transliteration,Bohot accha kaam kiya tumne.,Bohot accha kaam kiya tumne.,Bohot accha kaam kiya tumne.,,True
+13,transliteration,"Nahin yaar, abhi nhi ho payega.","Nahin yaar, abhi nhi ho payega.","Nahin yaar, abhi nhi ho payega.",,True
+14,transliteration,मैंने ज़रूर भेजा था।,मैंने ज़रूर भेजा था।,मैंने ज़रूर भेजा था।,,True
+15,transliteration,मैने जरूर भेजा था।,मैने जरूर भेजा था।,मैंने जरूर भेजा था।,मैने,False
+16,transliteration,"Achha theek hai, kal milte hain.","Achha theek hai, kal milte hain.","Achha theek hai, kal milte hain.",,True
+17,ambiguous,Main bahut khush hoon.,Main bahut khush hoon.,Main bahut khush hoon.,,True
+18,ambiguous,The main reason is cost.,The main reason is cost.,The main reason is cost.,,True
+19,ambiguous,Wo log kal aaye the.,Wo log kal aaye the.,Wo log kal aaye the.,,True
+20,ambiguous,Is baat ka koi matlab nahi hai.,Is baat ka koi matlab nahi hai.,Is baat ka koi matlab nahi hai.,,True
+21,ambiguous,Mujhe ek pen do.,Mujhe ek pen do.,Mujhe ek pen do.,,True
+22,correct,"Thank you, aapka order kal deliver hoga.","Thank you, aapka order kal deliver hoga.","Thank you, aapka order kal deliver hoga.",,True
+23,correct,"Sir, mera account number update karna hai.","Sir, mera account number update karna hai.","Sir, mera account number update karna hai.",,True
+24,correct,Customer ne kaha ki product accha hai.,Customer ne kaha ki product accha hai.,Customer ne kaha ki product accha hai.,,True
+25,correct,"Shukriya, aapki madad se kaam ho gaya.","Shukriya, aapki madad se kaam ho gaya.","Shukriya, aapki madad se kaam ho gaya.",,True

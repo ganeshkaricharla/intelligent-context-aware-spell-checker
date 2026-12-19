@@ -1,0 +1,227 @@
+# small hand made Hindi lexicon: devanagari form followed by common romanised spellings (roughly by frequency)
+है hai hain
+हैं hain
+का ka
+की ki
+के ke
+में mein me mai
+और aur or
+से se
+को ko
+नहीं nahi nahin nhi
+यह yeh ye
+वह woh wo vo
+मैं main mai
+तो to toh
+भी bhi
+हम hum ham
+तुम tum
+आप aap ap
+क्या kya kyaa
+था tha
+थी thi
+थे the
+हो ho
+पर par
+एक ek
+कर kar
+करो karo
+करना karna
+करें karein karen
+किया kiya
+रहा raha
+रही rahi
+रहे rahe
+गया gaya
+गई gayi gai
+जा ja
+जाना jana
+आज aaj
+कल kal
+अभी abhi
+बहुत bahut bohot bahot
+अच्छा accha acha achha
+अच्छी acchi achi
+ठीक theek thik
+हाँ haan han
+मेरा mera
+मेरी meri
+मेरे mere
+तेरा tera
+उसका uska
+उसकी uski
+हमारा hamara
+तुम्हारा tumhara
+आपका aapka
+आपकी aapki
+घर ghar
+काम kaam kam
+बात baat
+लिए liye liya
+साथ saath sath
+बाद baad
+पहले pehle pahle
+फिर phir fir
+क्यों kyun kyon
+कैसे kaise
+कैसा kaisa
+कहाँ kahan
+कब kab
+कौन kaun
+कुछ kuch kuchh
+सब sab
+जब jab
+तब tab
+यहाँ yahan
+वहाँ wahan
+लेकिन lekin
+मगर magar
+अगर agar
+सिर्फ sirf
+बस bas
+चलो chalo
+चल chal
+देखो dekho
+देख dekh
+बोलो bolo
+बोल bol
+सुनो suno
+पता pata
+दिन din
+रात raat
+समय samay
+वक्त waqt
+पैसा paisa
+पैसे paise
+दोस्त dost
+भाई bhai
+यार yaar
+जी ji
+खाना khana
+पानी paani pani
+चाय chai
+दफ्तर daftar
+ऑफिस office
+किताब kitaab kitab
+पढ़ाई padhai
+पढ़ना padhna
+लिखना likhna
+समझ samajh
+समझा samjha
+मिलना milna
+मिलेंगे milenge
+जल्दी jaldi
+धीरे dheere
+बड़ा bada
+छोटा chhota chota
+नया naya
+पुराना purana
+सही sahi
+गलत galat
+ज्यादा zyada jyada
+कम kum
+प्यार pyaar pyar
+दिल dil
+शुक्रिया shukriya
+धन्यवाद dhanyavaad dhanyavad
+नमस्ते namaste
+कृपया kripya
+भेजो bhejo
+भेज bhej
+भेजना bhejna
+बताओ batao
+बताना batana
+चाहिए chahiye
+चाहता chahta
+सकता sakta
+सकते sakte
+होगा hoga
+होगी hogi
+थोड़ा thoda
+शाम shaam
+सुबह subah
+दोपहर dopahar
+बाजार bazaar bazar
+सामान saaman saman
+ग्राहक grahak
+सेवा seva
+शिकायत shikayat
+भुगतान bhugtan
+खाता khata
+बैंक bank
+मदद madad
+जवाब jawab
+सवाल sawal
+परीक्षा pariksha
+कॉलेज college
+स्कूल school
+बच्चे bacche bachche
+माँ maa
+पापा papa
+लोग log
+देश desh
+शहर shehar shahar
+गाड़ी gaadi gadi
+सड़क sadak
+बारिश baarish barish
+गर्मी garmi
+ठंड thand
+खुश khush
+दुख dukh
+मुश्किल mushkil
+आसान aasaan asan
+ज़रूर zaroor zarur jarur
+बिल्कुल bilkul
+शायद shayad
+हमेशा hamesha
+कभी kabhi
+आना aana
+आओ aao
+आया aaya
+आई aayi
+गए gaye
+लेना lena
+लो lo
+देना dena
+दो do
+दिया diya
+पूरा poora pura
+आधा aadha
+रुको ruko
+मत mat
+ना na
+उन्हें unhe unhein
+उसे use
+इसे ise
+इस is
+उस us
+ये ye
+वो wo
+जो jo
+जिस jis
+क्योंकि kyunki
+इसलिए isliye
+तक tak
+बीच beech
+ऊपर upar
+नीचे neeche niche
+अंदर andar
+बाहर bahar
+पास paas
+दूर door dur
+हूँ hoon hun hu
+मुझे mujhe
+पे pe
+करूँ karu karun
+मिला mila
+तुमने tumne
+पाएगा payega
+मैंने maine
+भेजा bheja
+मिलते milte
+आए aaye aye
+कोई koi
+मतलब matlab
+ने ne
+कहा kaha
+जाएंगे jayenge jaenge

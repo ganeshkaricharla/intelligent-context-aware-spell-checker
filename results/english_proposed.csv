@@ -1,0 +1,39 @@
+id,category,input,expected,output,flagged,exact
+1,non-word,I recieved the package yesterday.,I received the package yesterday.,I received the package yesterday.,recieved,True
+2,non-word,She is a very beautifull singer.,She is a very beautiful singer.,She is a very beautiful singer.,beautifull,True
+3,non-word,We need to acheive our goals this year.,We need to achieve our goals this year.,We need to achieve our goals this year.,acheive,True
+4,non-word,The goverment announced a new policy.,The government announced a new policy.,The government announced a new policy.,goverment,True
+5,non-word,He forgot to bring his umbrela today.,He forgot to bring his umbrella today.,He forgot to bring his umbrella today.,umbrela,True
+6,non-word,Please wirte your name on the form.,Please write your name on the form.,Please with your name on the form.,wirte,False
+7,non-word,The resturant was closed on Monday.,The restaurant was closed on Monday.,The restaurant was closed on Monday.,resturant,True
+8,real-word,I would like to buy a peace of cake.,I would like to buy a piece of cake.,I would like to buy a peace of cake.,,False
+9,real-word,She is taller then her brother.,She is taller than her brother.,She is taller then her brother.,then,False
+10,real-word,I want to by a new car.,I want to buy a new car.,I want to buy a new car.,by,True
+11,real-word,The dog wagged it's tail.,The dog wagged its tail.,The dog wagged its tail.,wagged it's,True
+12,real-word,Please except my apology for the delay.,Please accept my apology for the delay.,Please except my apology for the delay.,,False
+13,real-word,He did not no the answer.,He did not know the answer.,He did not know the answer.,no,True
+14,real-word,We will meet at the hotel in one our.,We will meet at the hotel in one hour.,We will meet at the hotel in one hour.,our,True
+15,multiple,Teh studnets were late for there exam.,The students were late for their exam.,The students were late for there exam.,Teh studnets,False
+16,multiple,I beleive the wether will be fine tomorow.,I believe the weather will be fine tomorrow.,I believe the wether will be fine tomorrow.,beleive tomorow,False
+17,multiple,My freind sent me an emial last nite.,My friend sent me an email last night.,My friend sent me an equal last time.,freind emial nite,False
+18,multiple,The comittee will discus the budjet on Friday.,The committee will discuss the budget on Friday.,The committee will discus the budget on Friday.,comittee budjet,False
+19,multiple,She definately wants to go their again.,She definitely wants to go there again.,She definitely wants to go their again.,definately,False
+20,multiple,Its importent to recieve feedback early.,It's important to receive feedback early.,Its important to receive feedback early.,importent recieve,False
+21,proper-domain,Sundar Pichai spoke about Kubernetes and TensorFlow at the summit.,Sundar Pichai spoke about Kubernetes and TensorFlow at the summit.,Sundar Pichai spoke about Kubernetes and TensorFlow at the summit.,,True
+22,proper-domain,We trained a BERT model using PyTorch on the GPU.,We trained a BERT model using PyTorch on the GPU.,We trained a BERT model using PyTorch on the GPU.,,True
+23,proper-domain,Dr. Gavankar explained tokenization and lemmatization in class.,Dr. Gavankar explained tokenization and lemmatization in class.,Dr. Gavankar explained tokenization and lemmatization in class.,Gavankar,True
+24,proper-domain,The patient was given paracetamol for hypertension and fever.,The patient was given paracetamol for hypertension and fever.,The patient was given paracetamol for hypertension and fever.,,True
+25,proper-domain,Kapil and Kashif visited Visakhapatnam last month.,Kapil and Kashif visited Visakhapatnam last month.,Kapil and Kashif visited Visakhapatnam last month.,Kapil,True
+26,proper-domain,Our chatbot uses embeddings stored in a vectr database.,Our chatbot uses embeddings stored in a vector database.,Our chatbot uses embeddings stored in a vector database.,vectr database,True
+27,ambiguous,The cat sat on the mat and ate the fsh.,The cat sat on the mat and ate the fish.,The cat sat on the mat and ate the fish.,fsh,True
+28,ambiguous,He gave me a lettr this morning.,He gave me a letter this morning.,He gave me a letter this morning.,lettr,True
+29,ambiguous,Please send me the fle by evening.,Please send me the file by evening.,Please send me the fle by evening.,fle,False
+30,ambiguous,The bnak is closed today.,The bank is closed today.,The bank is closed today.,bnak,True
+31,ambiguous,He was very hapy with the result.,He was very happy with the result.,He was very happy with the result.,hapy,True
+32,ambiguous,The thre men walked home.,The three men walked home.,The three men walked home.,thre,True
+33,correct,The weather is pleasant today and we are going for a walk.,The weather is pleasant today and we are going for a walk.,The weather is pleasant today and we are going for a walk.,,True
+34,correct,She has been working at the hospital for ten years.,She has been working at the hospital for ten years.,She has been working at the hospital for ten years.,,True
+35,correct,Natural language processing helps computers understand text.,Natural language processing helps computers understand text.,Natural language processing helps computers understand text.,,True
+36,correct,I will meet you at the station at five.,I will meet you at the station at five.,I will meet you at the station at five.,,True
+37,correct,"Their house is near the river, so they hear the water at night.","Their house is near the river, so they hear the water at night.","Their house is near the river, so they hear the water at night.",,True
+38,correct,It is too early to say whether the plan will work.,It is too early to say whether the plan will work.,It is too early to say whether the plan will work.,,True
